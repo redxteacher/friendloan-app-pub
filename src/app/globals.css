@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --border: 0 0% 90%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 100%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 96%;
+    --border: 0 0% 15%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 4%;
+  }
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: #fafafa;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: #0a0a0a;
+  color: #e5e5e5;
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-xl shadow-sm;
+  }
+  .btn-primary {
+    @apply bg-[#0a0a0a] text-white px-4 py-2 rounded-lg font-medium 
+           hover:bg-[#262626] transition-colors disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply bg-white text-[#0a0a0a] border border-[#d4d4d4] px-4 py-2 rounded-lg font-medium 
+           hover:bg-[#f5f5f5] transition-colors;
+  }
+  .input {
+    @apply w-full border border-[#d4d4d4] rounded-lg px-3 py-2 
+           focus:outline-none focus:ring-2 focus:ring-[#0a0a0a] focus:border-transparent
+           placeholder:text-[#a3a3a3] text-sm;
+  }
+  .label {
+    @apply block text-sm font-medium text-[#525252] mb-1;
+  }
+}
